@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body {
+  background: #0b0b0c;
+  color: #f4f4f5;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* Thin, unobtrusive scrollbars — utilitarian feel */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #2a2b2f transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: #2a2b2f;
+  border-radius: 4px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* Crisp focus ring — accent only */
+@layer base {
+  *:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 2px #0b0b0c, 0 0 0 3px #3b82f6;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .label {
+    @apply text-2xs font-medium uppercase tracking-wider text-tertiary;
+  }
+  .field-input {
+    @apply w-full rounded-md border border-line bg-base px-3 py-2 text-sm text-primary
+      placeholder:text-tertiary transition-colors focus:border-accent;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-md px-3.5 py-2 text-sm
+      font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply btn bg-accent text-white hover:bg-accent/90;
+  }
+  .btn-ghost {
+    @apply btn border border-line bg-transparent text-secondary hover:bg-hover hover:text-primary;
+  }
+  .card {
+    @apply rounded-lg border border-line bg-surface;
+  }
+}
